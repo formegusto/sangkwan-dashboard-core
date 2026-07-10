@@ -10,6 +10,13 @@ def get_local():
         conn = MongoClient(uri)[auth["database"]]
     return conn
 
+def get_temp():
+    with open("./auth.json", "r") as f:
+        auth = json.load(f)["local_temp"]
+        uri = f'mongodb://{auth["username"]}:{auth["password"]}@{auth["host"]}:{auth["port"]}/{auth["database"]}'
+        conn = MongoClient(uri)[auth["database"]]
+    return conn
+
 def get_remote():
     with open("./auth.json", "r") as f:
         auth = json.load(f)["remote"]
